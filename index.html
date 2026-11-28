@@ -6,59 +6,53 @@
   <meta name="theme-color" content="#111110">
   <meta name="order-api-url" content="https://br-divine-sea-bhokv94d-ordersrelease.compute.c-10.eu-central-1.aws.neon.tech/api/orders">
   <title>Made by Neex</title>
-  <link rel="stylesheet" href="style.css?v=759a3f9f3a">
+  <link rel="stylesheet" href="style.css?v=design-2">
   <script src="flowers.js?v=5a5f5e660b" defer></script>
   <script src="gallery.js" defer></script>
-  <link rel="stylesheet" href="order.css?v=vpn-1">
-  <script src="order.js" defer></script>
+  <link rel="stylesheet" href="order.css?v=design-1">
+  <script src="order.js?v=design-1" defer></script>
 </head>
 <body>
   <canvas aria-hidden="true" class="flower-field"></canvas>
   <header class="header">
     <a class="brand" href="#intro">Made by Neex</a>
     <nav aria-label="Основное меню">
-      <a href="#works">мои работы</a>
-      <a href="#process">как я работаю</a>
-      <a class="contact" href="#contact">написать</a>
+      <a href="#works">Работы</a>
+      <a href="#process">Процесс</a>
+      <a class="nav-estimate" href="#order">Рассчитать сайт</a>
+      <a class="nav-contact" href="#contact">Написать</a>
     </nav>
   </header>
   <main id="intro" class="intro">
     <div class="flower-stage">
       <section class="hero" aria-labelledby="hero-title">
         <h1 id="hero-title">made by Neex</h1>
-        <button class="field-cue" type="button" aria-label="Запустить пролёт"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-5.5-5.5L12 19l5.5-5.5"/></svg></button>
+        <p class="hero-description">Дизайн и разработка сайтов</p>
+        <button class="field-cue" type="button" aria-label="Запустить пролёт к работам"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-5.5-5.5L12 19l5.5-5.5"/></svg></button>
       </section>
     </div>
     <section class="showcase" id="works" aria-labelledby="works-title">
-      <h2 id="works-title" tabindex="-1">мои работы</h2>
+      <h2 id="works-title" tabindex="-1">Мои работы</h2>
       <div class="showcase-grid">
-        <a class="shelf-card" href="#projects">
-          <div class="shelf-art" aria-hidden="true">
-            <span class="cover cover-left">AERON</span>
-            <span class="cover cover-right">Подбор</span>
-            <span class="cover cover-front"><span>Тихий<br>климат</span><small>Neex · Веб-дизайн</small></span>
-          </div>
+        <a class="shelf-card shelf-card-work" href="#projects">
+          <img class="shelf-preview" src="assets/preview-aeron.jpg" alt="" width="960" height="581" loading="lazy" decoding="async">
           <div class="shelf-caption">
-            <div><h3>Сайты</h3><p>Два демо с подбором кондиционеров</p></div>
+            <div><h3>Сайты</h3><p>AERON и «Тихий климат»</p></div>
             <svg class="ui-icon shelf-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14m-5.5-5.5 5.5 5.5-5.5 5.5"/></svg>
           </div>
         </a>
-        <a class="shelf-card" href="#references">
-          <div class="shelf-art" aria-hidden="true">
-            <span class="cover cover-left">LURA</span>
-            <span class="cover cover-right">Timemore</span>
-            <span class="cover cover-front"><span>IVORY</span><small>Подборка · Референсы</small></span>
-          </div>
+        <a class="shelf-card shelf-card-references" href="#references">
           <div class="shelf-caption">
-            <div><h3>Референсы</h3><p>Примеры, которые можно взять за основу сайта</p></div>
+            <div><h3>Референсы</h3><p>Соберите подборку для своего сайта</p></div>
             <svg class="ui-icon shelf-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14m-5.5-5.5 5.5 5.5-5.5 5.5"/></svg>
           </div>
+          <ul class="shelf-index" aria-hidden="true"><li>IVORY</li><li>LURA</li><li>Timemore</li></ul>
         </a>
       </div>
     </section>
     <section class="process" id="process" aria-labelledby="process-title">
       <div class="process-content">
-        <h2 id="process-title" tabindex="-1">как я работаю</h2>
+        <h2 id="process-title" tabindex="-1">Как я работаю</h2>
         <ol class="process-steps" role="list">
           <li>
             <h3>Обсуждаем задачу</h3>
@@ -84,8 +78,8 @@
         <h2 id="contact-title" tabindex="-1">Есть проект?</h2>
         <p class="project-contact-intro">Расскажите, какой сайт нужен и когда хотите его запустить.</p>
         <div class="project-contact-actions">
-          <a class="entry-action" href="https://t.me/NeexSales" target="_blank" rel="noopener">Написать мне в Telegram</a>
-          <a class="entry-action" href="https://wa.me/79530374541" target="_blank" rel="noopener">Написать мне в WhatsApp</a>
+          <a class="entry-action" href="https://t.me/NeexSales" target="_blank" rel="noopener">Написать в Telegram</a>
+          <a class="entry-action" href="https://wa.me/79530374541" target="_blank" rel="noopener">Написать в WhatsApp</a>
         </div>
       </div>
     </section>
@@ -94,16 +88,13 @@
         <h2 id="order-title" tabindex="-1">Заказать сайт</h2>
         <p class="order-intro">Выберите тип сайта, опишите задачу и посмотрите предварительную стоимость.</p>
         <details class="order-process">
-          <summary>Как это работает?</summary>
+          <summary>Что будет после заявки?</summary>
           <ol>
-            <li>Вы выбираете тип сайта, функции и референсы.</li>
-            <li>Оставляете контакт и отправляете заявку.</li>
-            <li>Я пишу вам, чтобы согласовать стоимость, оплату и дату начала.</li>
-            <li>Собираю сайт, показываю результат и вношу согласованные правки.</li>
-            <li>Передаю готовый сайт и помогаю с запуском по договорённости.</li>
+            <li>Пишу вам в течение двух рабочих дней.</li>
+            <li>Согласуем объём работ, итоговую цену и дату начала.</li>
           </ol>
         </details>
-        <button class="entry-action order-primary" type="button" id="order-start">Оформить заказ</button>
+        <button class="entry-action order-primary" type="button" id="order-start">Рассчитать стоимость</button>
         <p id="order-start-status" class="order-error" role="status"></p>
         <div id="order-builder" class="order-builder" hidden>
           <form id="order-form" novalidate>
@@ -206,12 +197,12 @@
     <h1 id="projects-title" tabindex="-1">Сайты</h1>
     <div class="catalog-grid">
       <article class="catalog-item">
-        <div class="cover"><h2 class="cover-title">Тихий<br> климат</h2><small>Neex · Веб-дизайн</small></div>
+        <div class="catalog-work"><img src="assets/preview-quiet-climate.jpg" alt="" width="960" height="581" loading="lazy" decoding="async"><h2>Тихий климат</h2></div>
         <p>Сайт подбора кондиционеров с каталогом и расчётом стоимости установки.</p>
         <a class="entry-action" href="projects/quiet-climate.html" target="_blank" rel="noopener">Открыть демо</a>
       </article>
       <article class="catalog-item">
-        <div class="cover"><h2 class="cover-title">AERON</h2></div>
+        <div class="catalog-work"><img src="assets/preview-aeron.jpg" alt="" width="960" height="581" loading="lazy" decoding="async"><h2>AERON</h2></div>
         <p>Демосайт для подбора кондиционера по типу комнаты и площади.</p>
         <a class="entry-action" href="projects/aeron.html" target="_blank" rel="noopener">Открыть демо</a>
       </article>
@@ -232,7 +223,7 @@
       <h2 id="personal-references" tabindex="-1">Мои работы</h2>
       <div class="catalog-grid">
         <article class="catalog-item">
-          <div class="cover"><h3 class="cover-title">Тихий<br> климат</h3><small>Neex · Веб-дизайн</small></div>
+          <div class="catalog-work"><img src="assets/preview-quiet-climate.jpg" alt="" width="960" height="581" loading="lazy" decoding="async"><h3>Тихий климат</h3></div>
           <p>Сайт подбора кондиционеров с каталогом и расчётом стоимости установки.</p>
           <div class="reference-actions">
             <a class="entry-action reference-source" href="projects/quiet-climate.html" target="_blank" rel="noopener">Открыть демо</a>
@@ -240,7 +231,7 @@
           </div>
         </article>
         <article class="catalog-item">
-          <div class="cover"><h3 class="cover-title">AERON</h3></div>
+          <div class="catalog-work"><img src="assets/preview-aeron.jpg" alt="" width="960" height="581" loading="lazy" decoding="async"><h3>AERON</h3></div>
           <p>Демосайт для подбора кондиционера по типу комнаты и площади.</p>
           <div class="reference-actions">
             <a class="entry-action reference-source" href="projects/aeron.html" target="_blank" rel="noopener">Открыть демо</a>

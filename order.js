@@ -24,8 +24,18 @@
   let submission;
   let busy = false;
   let customBlocks = false;
+  let invalidField;
 
-  function showError(text = '') {
+  function showError(text = '', field) {
+    if (invalidField !== field && invalidField) {
+      invalidField.removeAttribute('aria-invalid');
+      invalidField.removeAttribute('aria-describedby');
+    }
+    invalidField = field;
+    if (field) {
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', error.id);
+    }
     error.textContent = text;
     error.hidden = !text;
   }
@@ -212,14 +222,15 @@
       renderQuote();
       showStep(step, true);
     } catch {
-      get('start-status').textContent = 'Конструктор не загрузился. Откройте сайт через локальный сервер и повторите.';
+      get('start-status').textContent = 'Конструктор не загрузился. Проверьте подключение и попробуйте снова.';
     } finally { start.disabled = false; }
   }
 
   function validateStep(data) {
     const fail = (name, text) => {
-      form.elements[name].focus();
-      showError(text);
+      const field = form.elements[name];
+      showError(text, field);
+      field.focus();
       return false;
     };
     if (step === 1 && !data.brief) return fail('brief', 'Опишите задачу в нескольких словах.');

@@ -5,13 +5,13 @@
   border-top: 1px solid var(--section-rule);
   background: #08080ab8;
 }
-.order-content { max-width: 1080px; margin-inline: auto; }
+.order-content { max-width: var(--content-width); margin-inline: auto; }
 .order-content > h2 {
   margin: 0;
-  font-size: clamp(48px, 9vw, 106px);
-  font-weight: 780;
-  letter-spacing: -.075em;
-  line-height: .99;
+  font-size: clamp(40px, 8vw, 96px);
+  font-weight: 600;
+  letter-spacing: -.036em;
+  line-height: 1.08;
 }
 .order-intro {
   max-width: 44ch;
@@ -43,8 +43,8 @@
   min-width: 0;
   padding: clamp(16px, 3vw, 30px);
   border: 1px solid #ffffff33;
-  border-radius: 20px;
-  background: #101012;
+  border-radius: 14px;
+  background: var(--panel);
 }
 .order-progress {
   display: flex;
@@ -92,9 +92,9 @@
   align-items: center;
   border-bottom: 1px solid var(--section-rule);
 }
-.order-option label { display: flex; align-items: center; gap: 9px; padding-block: 10px; cursor: pointer; }
+.order-option label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding-block: 8px; cursor: pointer; }
 .order-option label > span:last-child { margin-inline-start: auto; }
-.order-option button { width: 36px; height: 36px; border: 1px solid #717171; border-radius: 50%; background: transparent; }
+.order-option button { width: 44px; height: 44px; margin-block: 4px; border: 1px solid #717171; border-radius: 50%; background: transparent; }
 .order-option p { grid-column: 1 / -1; margin: 0 0 12px; color: var(--muted); line-height: 1.45; font-size: .875rem; }
 .order-field { display: block; margin-bottom: 16px; font-weight: 600; }
 .order-field :is(input, textarea) {
@@ -111,6 +111,7 @@
   font-weight: 400;
 }
 .order-field textarea { resize: vertical; }
+.order-field [aria-invalid="true"] { border-color: #ffb9b9; }
 .order-references { width: 100%; }
 #order-references { margin-block: 12px 16px; }
 .order-reference {
@@ -176,6 +177,9 @@
 .order-mobile-total { display: none; }
 .order-receipt { margin-top: 24px; line-height: 1.6; }
 @media (max-width: 760px) {
+  :root:has(.intro:not([hidden]) #order-builder:not([hidden])) {
+    scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
   .order-builder { grid-template-columns: minmax(0, 1fr); }
   .order-summary { position: static; }
   .order-mobile-total {
