@@ -248,14 +248,26 @@
 
   async function sendOrder(data) {
     if (busy) return;
+    const button = receipt ? retry : next;
+    const label = button.textContent;
+    let timeout;
     busy = next.disabled = back.disabled = retry.disabled = true;
-    const body = JSON.stringify({ ...data, confirmation_url: form.elements.confirmation_url?.value || '' });
-    if (submission?.body !== body) submission = {body, key: crypto.randomUUID()};
+    button.textContent = 'Отправляю…';
+    showError();
     try {
+      const body = JSON.stringify({ ...data, confirmation_url: form.elements.confirmation_url?.value || '' });
+      if (submission?.body !== body) {
+        const bytes = crypto.getRandomValues(new Uint8Array(16));
+        const key = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+        submission = {body, key};
+      }
+      const controller = new AbortController();
+      timeout = setTimeout(() => controller.abort(), 25000);
       const response = await fetch(orderEndpoint, {
         method: 'POST',
         headers: {'Content-Type': 'application/json', 'Idempotency-Key': submission.key},
         body,
+        signal: controller.signal,
       });
       if (!(response.headers.get('content-type') || '').includes('application/json')) throw new Error();
       const result = await response.json();
@@ -267,10 +279,14 @@
       persist();
       showReceipt(true);
     } catch {
-      const text = 'Связь с сервером прервалась. Повторите отправку.';
+      const text = 'Не удалось подтвердить отправку. Повторите попытку. Если сайт открыт внутри Telegram, попробуйте открыть его в обычном браузере.';
       if (receipt) get('receipt-details').textContent = '№ ' + receipt.number + '. ' + text;
       else showError(text);
-    } finally { busy = next.disabled = back.disabled = retry.disabled = false; }
+    } finally {
+      clearTimeout(timeout);
+      button.textContent = label;
+      busy = next.disabled = back.disabled = retry.disabled = false;
+    }
   }
 
   start.addEventListener('click', openOrder);
