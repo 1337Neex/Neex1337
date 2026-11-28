@@ -4,10 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#111110">
+  <meta name="order-api-url" content="https://br-divine-sea-bhokv94d-ordersrelease.compute.c-10.eu-central-1.aws.neon.tech/api/orders">
   <title>Made by Neex</title>
   <link rel="stylesheet" href="style.css?v=759a3f9f3a">
   <script src="flowers.js?v=5a5f5e660b" defer></script>
   <script src="gallery.js" defer></script>
+  <link rel="stylesheet" href="order.css">
+  <script src="order.js" defer></script>
 </head>
 <body>
   <canvas aria-hidden="true" class="flower-field"></canvas>
@@ -84,6 +87,107 @@
           <a class="entry-action" href="https://t.me/NeexSales" target="_blank" rel="noopener">Написать мне в Telegram</a>
           <a class="entry-action" href="https://wa.me/79530374541" target="_blank" rel="noopener">Написать мне в WhatsApp</a>
         </div>
+      </div>
+    </section>
+    <section class="order-section" id="order" aria-labelledby="order-title">
+      <div class="order-content">
+        <h2 id="order-title" tabindex="-1">Заказать сайт</h2>
+        <p class="order-intro">Выберите тип сайта, опишите задачу и посмотрите предварительную стоимость.</p>
+        <details class="order-process">
+          <summary>Как это работает?</summary>
+          <ol>
+            <li>Вы выбираете тип сайта, функции и референсы.</li>
+            <li>Оставляете контакт и отправляете заявку.</li>
+            <li>Я пишу вам, чтобы согласовать стоимость, оплату и дату начала.</li>
+            <li>Собираю сайт, показываю результат и вношу согласованные правки.</li>
+            <li>Передаю готовый сайт и помогаю с запуском по договорённости.</li>
+          </ol>
+        </details>
+        <button class="entry-action order-primary" type="button" id="order-start">Оформить заказ</button>
+        <p id="order-start-status" class="order-error" role="status"></p>
+        <div id="order-builder" class="order-builder" hidden>
+          <form id="order-form" novalidate>
+            <div hidden><input name="confirmation_url" type="text" tabindex="-1" autocomplete="off"></div>
+            <ol class="order-progress" aria-label="Шаги заявки">
+              <li aria-current="step">Тип сайта</li><li>Задача</li><li>Контакт</li>
+            </ol>
+            <section data-order-step aria-labelledby="order-kind-title">
+              <h3 id="order-kind-title" tabindex="-1">Какой сайт нужен?</h3>
+              <fieldset class="order-fieldset">
+                <legend class="visually-hidden">Тип сайта</legend>
+                <div id="order-kinds" class="order-kinds"></div>
+              </fieldset>
+              <fieldset class="order-fieldset order-extras">
+                <legend>Дополнения</legend>
+                <div id="order-options"></div>
+              </fieldset>
+              <label class="order-priority">
+                <input type="checkbox" name="priority">
+                <span><strong>Приоритетное выполнение</strong><small>5 дней вместо 1,5–2 недель</small></span>
+                <span>+12%</span>
+              </label>
+            </section>
+            <section data-order-step hidden aria-labelledby="order-brief-title">
+              <h3 id="order-brief-title" tabindex="-1">Расскажите о проекте</h3>
+              <label class="order-field">Название проекта или компании <small>Необязательно</small>
+                <input name="business" maxlength="150" autocomplete="organization">
+              </label>
+              <label class="order-field">Какой сайт вы хотите?
+                <textarea name="brief" rows="6" required placeholder="Расскажите, для кого сайт, какую задачу он решает и что на нём должно быть"></textarea>
+              </label>
+              <label class="order-field">Страницы и блоки <small>Готовый список можно изменить</small>
+                <textarea name="blocks" rows="2" maxlength="2000"></textarea>
+              </label>
+              <label class="order-field">К какой дате нужен сайт? <small>Необязательно</small>
+                <input name="deadline" maxlength="100" placeholder="Например, к 20 декабря">
+              </label>
+              <details class="order-process order-references">
+                <summary>Выбрать референсы <span id="order-reference-count"></span></summary>
+                <div id="order-references"></div>
+              </details>
+              <label class="order-field">Ссылки на свои референсы <small>Необязательно</small>
+                <textarea name="examples" rows="2" maxlength="4000"></textarea>
+              </label>
+              <label class="order-field">Ссылки на материалы <small>Необязательно</small>
+                <textarea name="materials" rows="2" maxlength="4000" placeholder="Фото, тексты, логотип или папка с материалами"></textarea>
+              </label>
+            </section>
+            <section data-order-step hidden aria-labelledby="order-contact-title">
+              <h3 id="order-contact-title" tabindex="-1">Куда вам написать?</h3>
+              <label class="order-field">Имя <input name="name" autocomplete="name" maxlength="100" required></label>
+              <label class="order-field">Telegram <input name="telegram" autocapitalize="none" spellcheck="false" maxlength="100" placeholder="@username"></label>
+              <label class="order-field">WhatsApp <input type="tel" name="whatsapp" autocomplete="tel" maxlength="40" placeholder="+7"></label>
+              <p class="order-note">Укажите хотя бы один контакт. Я использую его, чтобы ответить на заявку.</p>
+              <p class="order-note">Смета предварительная. Отвечу в течение двух рабочих дней, чтобы обсудить объём работ, стоимость и срок.</p>
+              <p class="order-note"><a href="privacy.html" target="_blank" rel="noopener">Политика обработки данных</a></p>
+              <details class="order-process order-terms">
+                <summary>Согласование и отмена</summary>
+                <p>После заявки согласуем состав, итоговую цену и дату начала. До согласования заявку можно отменить, написав мне. Условия оплаты и возврата обсуждаем до начала работ.</p>
+              </details>
+            </section>
+            <p id="order-error" class="order-error" role="alert" hidden></p>
+            <div class="order-nav">
+              <button class="entry-action" type="button" id="order-back" hidden>Назад</button>
+              <button class="entry-action order-primary" type="submit" id="order-next">Далее</button>
+            </div>
+          </form>
+          <aside class="order-summary" aria-labelledby="order-summary-title">
+            <h3 id="order-summary-title">Ваша смета</h3>
+            <dl id="order-line-items"></dl>
+            <div class="order-total"><span>Предварительно</span><output id="order-total" form="order-form">от 5 000 ₽</output></div>
+            <p id="order-eta">1,5–2 недели с согласованной даты начала</p>
+          </aside>
+          <p id="order-mobile-total" class="order-mobile-total" aria-hidden="true"></p>
+        </div>
+        <div id="order-receipt" class="order-receipt" hidden>
+          <h3 tabindex="-1">Заявка создана</h3>
+          <p id="order-receipt-details" role="status"></p>
+          <div class="order-nav">
+            <button class="entry-action" type="button" id="order-retry" hidden>Повторить отправку</button>
+            <button class="entry-action" type="button" id="order-reset">Новая заявка</button>
+          </div>
+        </div>
+        <noscript><p>Для конструктора нужен JavaScript. О проекте можно <a href="https://t.me/NeexSales">написать в Telegram</a>.</p></noscript>
       </div>
     </section>
     <footer class="site-signature">made by Neex</footer>
