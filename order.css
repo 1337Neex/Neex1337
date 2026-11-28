@@ -126,6 +126,20 @@
 .order-reference a { color: var(--muted); font-size: .875rem; }
 .order-note, .order-terms p, .order-error { color: var(--muted); font-size: .875rem; line-height: 1.5; }
 .order-note a { text-underline-offset: .2em; }
+.order-vpn { border-top: 1px solid var(--section-rule); padding-top: 12px; }
+.order-vpn summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+.order-vpn summary::-webkit-details-marker { display: none; }
+.order-vpn summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.order-vpn-trigger {
+  flex: none;
+  padding: 10px 12px;
+  border: 1px solid #717171;
+  border-radius: 99px;
+  color: var(--accent);
+}
+.order-vpn[open] .order-vpn-trigger, .order-vpn-trigger:hover { background: #ffffff12; }
+.order-vpn p { margin: 8px 0 0; }
+.order-vpn-promise { text-decoration: underline; text-underline-offset: .2em; }
 .order-document {
   width: min(100%, 760px);
   margin-inline: auto;
