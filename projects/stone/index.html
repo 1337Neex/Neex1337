@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e5e6e2">
+  <meta name="description" content="STONE — интерактивная 3D-демонстрация наручных часов.">
+  <title>STONE</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=mobile-1">
+  <link rel="modulepreload" href="./watch.mjs?v=mobile-2">
+  <noscript><style>.fallback-detail { display: block; }</style></noscript>
+  <script type="module">
+    function showImages() {
+      const poster = document.querySelector('.poster');
+      const image = poster.querySelector('img');
+      image.src = image.dataset.src;
+      poster.hidden = false;
+      document.body.classList.add('scene-fallback');
+    }
+
+    document.addEventListener('watchfallback', showImages, { once: true });
+    import('./main.mjs?v=mobile-2').catch(error => {
+      showImages();
+      console.error('Не удалось загрузить сцену часов', error);
+    });
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="signature" href="#overview">STONE</a>
+  </header>
+
+  <div class="stage" aria-hidden="true">
+    <div class="dial-scale"></div>
+    <div class="floor-shadow"></div>
+    <picture class="poster" hidden>
+      <img data-src="./assets/watch-assembled.webp" alt="" width="900" height="789">
+    </picture>
+    <noscript>
+      <picture class="poster">
+        <img src="./assets/watch-assembled.webp" alt="" width="900" height="789">
+      </picture>
+    </noscript>
+    <canvas class="watch"></canvas>
+  </div>
+
+  <main id="story">
+    <section id="overview" class="chapter" data-label="Обзор" aria-labelledby="title-overview">
+      <div class="chapter-copy">
+        <h1 id="title-overview">STONE</h1>
+        <a class="chapter-action" href="#construction">
+          <span>Разобрать часы</span><span class="arrow" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+    <section id="profile" class="chapter" data-label="Профиль" aria-labelledby="title-profile">
+      <div class="chapter-copy">
+        <h2 id="title-profile">В профиль</h2>
+        <p>От стекла до задней крышки</p>
+      </div>
+    </section>
+    <section id="construction" class="chapter" data-label="Разборка" aria-labelledby="title-construction">
+      <div class="chapter-copy">
+        <h2 id="title-construction">По слоям</h2>
+        <p>Стекло, стрелки, циферблат, механизм, корпус и крышка</p>
+      </div>
+      <img class="fallback-detail" src="./assets/watch-exploded-bracelet.webp" alt="В разобранных часах видны отдельные слои корпуса и обе половины браслета с раскрытой застёжкой" width="1200" height="800" loading="lazy">
+    </section>
+    <section id="clasp" class="chapter" data-label="Застёжка" aria-labelledby="title-clasp">
+      <div class="chapter-copy">
+        <h2 id="title-clasp">Застёжка</h2>
+        <p>Браслет раскрывается на шарнирах</p>
+      </div>
+    </section>
+    <div id="assembly" class="chapter" aria-hidden="true"></div>
+    <section id="about" class="chapter chapter--editorial" aria-labelledby="title-about">
+      <div class="chapter-copy">
+        <h2 id="title-about">Циферблат</h2>
+        <p>Под стеклом видно два уровня: кольцо с часовыми метками и чуть утопленный центр. На чёрном циферблате проступает радиальный рисунок. При повороте блик скользит от оси к краю, а соседний участок темнеет.</p>
+        <p>Серебристые метки ловят свет боковыми гранями. Длинная стрелка почти касается минутных штрихов по краю, короткая остаётся внутри кольца. Тонкую секундную стрелку лучше всего видно на светлом секторе. Над отметкой шести часов расположено белое окно даты.</p>
+      </div>
+    </section>
+    <section id="bracelet" class="chapter chapter--editorial chapter--mirror" aria-labelledby="title-bracelet">
+      <div class="chapter-copy">
+        <h2 id="title-bracelet">Корпус<br> и браслет</h2>
+        <p>Справа выступает рифлёная заводная головка. Широкие звенья браслета обрамлены узкими рядами, которые ловят свет при повороте. Под наружной пластиной скрыта складная застёжка на шарнирах.</p>
+      </div>
+    </section>
+    <section id="price" class="chapter chapter--price" aria-label="Цена">
+      <div class="chapter-copy">
+        <span id="watch-price-value" class="watch-price-value"><span aria-hidden="true">$20000</span><span class="sr-only">20 000 долларов США</span></span>
+      </div>
+    </section>
+    <section id="signoff" class="chapter chapter--signoff" aria-labelledby="title-signoff">
+      <h2 id="title-signoff" class="signoff-word" aria-label="STONE">
+        <span aria-hidden="true">ST</span><span class="signoff-letter" aria-hidden="true">O</span><span aria-hidden="true">NE</span>
+      </h2>
+      <div id="reveal" class="chapter chapter--reveal" aria-hidden="true"></div>
+    </section>
+  </main>
+
+</body>
+</html>
