@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#111110">
   <meta name="order-api-url" content="https://br-divine-sea-bhokv94d-ordersrelease.compute.c-10.eu-central-1.aws.neon.tech/api/orders">
   <title>Made by Neex</title>
-  <link rel="stylesheet" href="style.css?v=design-2">
+  <link rel="stylesheet" href="style.css?v=stone-1">
   <script src="flowers.js?v=5a5f5e660b" defer></script>
   <script src="gallery.js" defer></script>
   <link rel="stylesheet" href="order.css?v=design-1">
@@ -35,9 +35,9 @@
       <h2 id="works-title" tabindex="-1">Мои работы</h2>
       <div class="showcase-grid">
         <a class="shelf-card shelf-card-work" href="#projects">
-          <img class="shelf-preview" src="projects/posle-dozhdya-hero.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+          <img class="shelf-preview shelf-preview-stone" src="assets/preview-stone.webp" alt="" width="1200" height="675" loading="lazy" decoding="async">
           <div class="shelf-caption">
-            <div><h3>Сайты</h3><p>«Half Past», «Тихий климат» и AERON</p></div>
+            <div><h3>Сайты</h3><p>STONE и другие демо</p></div>
             <svg class="ui-icon shelf-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14m-5.5-5.5 5.5 5.5-5.5 5.5"/></svg>
           </div>
         </a>
@@ -194,24 +194,38 @@
     <a class="catalog-back" href="#works" aria-label="Назад к моим работам">
       <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12h-14m5.5 5.5L5.5 12 11 6.5"/></svg>
     </a>
-    <h1 id="projects-title" tabindex="-1">Сайты</h1>
-    <div class="catalog-grid">
-      <article class="catalog-item">
-        <div class="catalog-work"><img src="projects/posle-dozhdya-hero.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><h2>Half Past</h2></div>
-        <p>Демосайт городского кафе с меню, фильтрами и интерактивной бронью столика.</p>
-        <a class="entry-action" href="projects/posle-dozhdya.html" target="_blank" rel="noopener">Открыть демо</a>
+    <h1 id="projects-title" tabindex="-1">Мои работы</h1>
+    <section class="catalog-group" aria-labelledby="pinned-projects">
+      <h2 id="pinned-projects">Закреплённые</h2>
+      <article class="catalog-item featured-project">
+        <img src="assets/preview-stone.webp" alt="" width="1200" height="675" loading="lazy" decoding="async">
+        <div class="featured-project-copy">
+          <h3>STONE</h3>
+          <p>Интерактивная 3D-демонстрация часов. Поверните модель и прокрутите страницу, чтобы разобрать корпус и раскрыть застёжку.</p>
+          <a class="entry-action" href="projects/stone/" target="_blank" rel="noopener">Открыть STONE</a>
+        </div>
       </article>
-      <article class="catalog-item">
-        <div class="catalog-work"><img src="assets/preview-quiet-climate.jpg" alt="" width="960" height="581" loading="lazy" decoding="async"><h2>Тихий климат</h2></div>
-        <p>Сайт подбора кондиционеров с каталогом и расчётом стоимости установки.</p>
-        <a class="entry-action" href="projects/quiet-climate.html" target="_blank" rel="noopener">Открыть демо</a>
-      </article>
-      <article class="catalog-item">
-        <div class="catalog-work"><img src="assets/preview-aeron.jpg" alt="" width="960" height="581" loading="lazy" decoding="async"><h2>AERON</h2></div>
-        <p>Демосайт для подбора кондиционера по типу комнаты и площади.</p>
-        <a class="entry-action" href="projects/aeron.html" target="_blank" rel="noopener">Открыть демо</a>
-      </article>
-    </div>
+    </section>
+    <section class="catalog-group" aria-labelledby="demo-projects">
+      <h2 id="demo-projects">Демо</h2>
+      <div class="catalog-grid">
+        <article class="catalog-item">
+          <div class="catalog-work"><img src="projects/posle-dozhdya-hero.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><h3>Half Past</h3></div>
+          <p>Демосайт городского кафе с меню, фильтрами и интерактивной бронью столика.</p>
+          <a class="entry-action" href="projects/posle-dozhdya.html" target="_blank" rel="noopener">Открыть демо</a>
+        </article>
+        <article class="catalog-item">
+          <div class="catalog-work"><img src="assets/preview-quiet-climate.jpg" alt="" width="960" height="581" loading="lazy" decoding="async"><h3>Тихий климат</h3></div>
+          <p>Сайт подбора кондиционеров с каталогом и расчётом стоимости установки.</p>
+          <a class="entry-action" href="projects/quiet-climate.html" target="_blank" rel="noopener">Открыть демо</a>
+        </article>
+        <article class="catalog-item">
+          <div class="catalog-work"><img src="assets/preview-aeron.jpg" alt="" width="960" height="581" loading="lazy" decoding="async"><h3>AERON</h3></div>
+          <p>Демосайт для подбора кондиционера по типу комнаты и площади.</p>
+          <a class="entry-action" href="projects/aeron.html" target="_blank" rel="noopener">Открыть демо</a>
+        </article>
+      </div>
+    </section>
   </main>
   <main class="catalog" id="references" hidden aria-labelledby="references-title">
     <a class="catalog-back" href="#works" aria-label="Назад к моим работам">

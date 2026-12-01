@@ -201,6 +201,7 @@ a { color: inherit; }
   background: #dfe6e8;
 }
 .shelf-card-work .shelf-caption { border-top: 1px solid var(--section-rule); }
+.shelf-preview-stone { object-position: center; }
 .shelf-index {
   margin: 0;
   padding: 0 clamp(16px, 2.2vw, 28px) 12px;
@@ -408,6 +409,26 @@ a { color: inherit; }
 #projects .catalog-item p { color: #d8d8d8; }
 #projects .catalog-item .entry-action:hover { background: #fff; color: #111; border-color: #fff; }
 #projects .catalog-item :focus-visible { outline-color: #fff; }
+.featured-project {
+  grid-template: auto / minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(16px, 4vw, 48px);
+}
+.featured-project img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.featured-project-copy { padding: 8px; }
+.featured-project-copy h3 {
+  margin: 0 0 12px;
+  font-size: clamp(32px, 6vw, 72px);
+  font-weight: 850;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+.featured-project-copy .entry-action { margin-top: 20px; }
 .reference-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .selection { margin-top: 32px; display: grid; gap: 12px; max-width: 560px; }
 .selection h2 { scroll-margin-top: calc(var(--header-clearance) + 16px); }
@@ -443,6 +464,7 @@ a { color: inherit; }
   .project-contact-actions { display: grid; }
   .process-steps p { font-size: 14px; }
   .catalog { padding-top: calc(var(--header-clearance) + 12px); }
+  .featured-project { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .showcase { margin-top: 0; }
