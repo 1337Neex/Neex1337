@@ -22,6 +22,7 @@
   let step = 0;
   let receipt;
   let submission;
+  let retryKey;
   let busy = false;
   let customBlocks = false;
   let invalidField;
@@ -49,7 +50,7 @@
     const {name, telegram, whatsapp, ...draft} = readForm();
     try {
       const referenceApplied = readDraft().referenceApplied || referenceParam;
-      localStorage.setItem(draftKey, JSON.stringify(receipt ? {receipt, referenceApplied} : {
+      localStorage.setItem(draftKey, JSON.stringify(receipt ? {receipt, retryKey, referenceApplied} : {
         ...draft, step, customBlocks, referenceApplied,
       }));
     } catch { /* The form stays usable when storage is unavailable. */ }
@@ -191,9 +192,13 @@
     builder.hidden = true;
     start.hidden = true;
     receiptPanel.hidden = false;
+    const canRetry = receipt.delivery === 'rejected' && !!retryKey;
+    const status = receipt.delivery === 'rejected' && !canRetry
+      ? 'Заявка сохранена. Telegram отклонил уведомление. Напишите нам в Telegram и укажите номер заявки.'
+      : statuses[receipt.delivery];
     get('receipt-details').textContent =
-      '№ ' + receipt.number + ' · ' + money(receipt.total) + '. ' + statuses[receipt.delivery];
-    retry.hidden = receipt.delivery !== 'rejected' || !submission;
+      '№ ' + receipt.number + ' · ' + money(receipt.total) + '. ' + status;
+    retry.hidden = !canRetry;
     if (focus) {
       receiptPanel.querySelector('h3').focus({preventScroll: true});
       receiptPanel.scrollIntoView();
@@ -211,6 +216,7 @@
         const draft = readDraft();
         drawCatalog(draft);
         receipt = draft.receipt;
+        retryKey = /^[a-f0-9]{32}$/.test(draft.retryKey) ? draft.retryKey : undefined;
         step = Number.isInteger(draft.step) && draft.step >= 0 && draft.step < steps.length ? draft.step : 0;
       }
       if (receipt) {
@@ -247,7 +253,7 @@
   }
 
   async function sendOrder(data) {
-    if (busy) return;
+    if (busy || (receipt && !retryKey)) return;
     const button = receipt ? retry : next;
     const label = button.textContent;
     let timeout;
@@ -255,27 +261,32 @@
     button.textContent = 'Отправляю…';
     showError();
     try {
-      const body = JSON.stringify({ ...data, confirmation_url: form.elements.confirmation_url?.value || '' });
-      if (submission?.body !== body) {
+      const body = receipt ? '{"retry":true}' : JSON.stringify({
+        ...data, confirmation_url: form.elements.confirmation_url?.value || '',
+      });
+      if (!receipt && submission?.body !== body) {
         const bytes = crypto.getRandomValues(new Uint8Array(16));
         const key = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
         submission = {body, key};
       }
       const controller = new AbortController();
       timeout = setTimeout(() => controller.abort(), 25000);
+      const key = receipt ? retryKey : submission.key;
       const response = await fetch(orderEndpoint, {
         method: 'POST',
-        headers: {'Content-Type': 'application/json', 'Idempotency-Key': submission.key},
+        headers: {'Content-Type': 'application/json', 'Idempotency-Key': key},
         body,
         signal: controller.signal,
       });
       if (!(response.headers.get('content-type') || '').includes('application/json')) throw new Error();
       const result = await response.json();
       if (!response.ok) {
-        showError(result.error);
+        if (receipt) get('receipt-details').textContent = '№ ' + receipt.number + '. ' + result.error;
+        else showError(result.error);
         return;
       }
       receipt = result;
+      retryKey = result.delivery === 'rejected' ? key : undefined;
       persist();
       showReceipt(true);
     } catch {
@@ -305,10 +316,10 @@
     else sendOrder(data);
   });
   back.addEventListener('click', () => showStep(step - 1, true));
-  retry.addEventListener('click', () => sendOrder(JSON.parse(submission.body)));
+  retry.addEventListener('click', () => sendOrder());
   get('reset').addEventListener('click', () => {
     if (busy) return;
-    receipt = submission = undefined;
+    receipt = submission = retryKey = undefined;
     form.reset();
     form.querySelector('[name="kind"][value="landing"]').checked = true;
     for (const field of form.querySelectorAll('[type="checkbox"]')) field.checked = false;
