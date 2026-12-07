@@ -69,25 +69,23 @@
     const kindList = get('kinds');
     for (const [id, item] of Object.entries(catalog.kinds)) {
       const label = document.createElement('label');
-      label.innerHTML = '<input type="radio" name="kind"><span><strong></strong><small></small></span><span class="order-price"></span>';
+      label.innerHTML = '<input type="radio" name="kind"><span><strong></strong><small></small></span>';
       const field = label.querySelector('input');
       field.value = id;
       field.checked = id === (catalog.kinds[draft.kind] ? draft.kind : 'landing');
       label.querySelector('strong').textContent = item.label;
       label.querySelector('small').textContent = item.scope;
-      label.querySelector('.order-price').textContent = 'от ' + money(item.price);
       kindList.append(label);
     }
 
     for (const [id, item] of Object.entries(catalog.options)) {
       const row = document.createElement('div');
       row.className = 'order-option';
-      row.innerHTML = '<label><input type="checkbox" name="options"><span></span><span class="order-price"></span></label><button type="button" aria-expanded="false">?</button><p hidden></p>';
+      row.innerHTML = '<label><input type="checkbox" name="options"><span></span></label><button type="button" aria-expanded="false">?</button><p hidden></p>';
       const field = row.querySelector('input');
       field.value = id;
       field.checked = Array.isArray(draft.options) && draft.options.includes(id);
       field.nextElementSibling.textContent = item.label;
-      row.querySelector('.order-price').textContent = '+' + money(item.price);
       const help = row.querySelector('button');
       const description = row.querySelector('p');
       description.id = 'order-option-' + id;
@@ -137,27 +135,25 @@
   function renderQuote() {
     const data = readForm();
     const kind = catalog.kinds[data.kind];
-    const lines = [[kind.label, kind.price]];
+    const lines = [[kind.label, 'формат']];
     for (const id of data.options) {
       const item = catalog.options[id];
-      lines.push([item.label, item.price]);
+      lines.push([item.label, 'включено']);
     }
-    const subtotal = lines.reduce((total, [, price]) => total + price, 0);
-    const surcharge = data.priority ? Math.round(subtotal * catalog.priorityPercent / 100) : 0;
-    if (surcharge) lines.push(['Приоритет +' + catalog.priorityPercent + '%', surcharge]);
-    const total = subtotal + surcharge;
-    get('line-items').replaceChildren(...lines.map(([label, price]) => {
+    if (data.priority) lines.push(['Приоритет', '5 дней']);
+    if (data.references.length) lines.push(['Референсы', data.references.length + ' шт.']);
+    get('line-items').replaceChildren(...lines.map(([label, meta]) => {
       const line = document.createElement('div');
       const title = document.createElement('dt');
       const amount = document.createElement('dd');
       title.textContent = label;
-      amount.textContent = money(price);
+      amount.textContent = meta;
       line.append(title, amount);
       return line;
     }));
     const eta = data.priority ? '5 дней' : '1,5–2 недели';
-    get('total').value = money(total);
-    get('mobile-total').textContent = 'Смета ' + money(total) + ' · ' + eta;
+    get('total').value = 'По брифу';
+    get('mobile-total').textContent = kind.label + ' · ' + eta;
     get('eta').textContent = eta + ' с согласованной даты начала';
     get('reference-count').textContent = data.references.length ? '· ' + data.references.length : '';
   }
@@ -194,10 +190,10 @@
     receiptPanel.hidden = false;
     const canRetry = receipt.delivery === 'rejected' && !!retryKey;
     const status = receipt.delivery === 'rejected' && !canRetry
-      ? 'Заявка сохранена. Telegram отклонил уведомление. Напишите нам в Telegram и укажите номер заявки.'
+      ? 'Заявка сохранена. Telegram отклонил уведомление. Напишите мне в Telegram и укажите номер заявки.'
       : statuses[receipt.delivery];
     get('receipt-details').textContent =
-      '№ ' + receipt.number + ' · ' + money(receipt.total) + '. ' + status;
+      '№ ' + receipt.number + '. ' + status;
     retry.hidden = !canRetry;
     if (focus) {
       receiptPanel.querySelector('h3').focus({preventScroll: true});

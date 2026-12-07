@@ -10,7 +10,7 @@
   <script src="flowers.js?v=5a5f5e660b" defer></script>
   <script src="gallery.js" defer></script>
   <link rel="stylesheet" href="order.css?v=design-1">
-  <script src="order.js?v=send-3" defer></script>
+  <script src="order.js?v=send-4" defer></script>
 </head>
 <body>
   <canvas aria-hidden="true" class="flower-field"></canvas>
@@ -19,7 +19,7 @@
     <nav aria-label="Основное меню">
       <a href="#works">Работы</a>
       <a href="#process">Процесс</a>
-      <a class="nav-estimate" href="#order">Рассчитать сайт</a>
+      <a class="nav-estimate" href="#order">Оставить заявку</a>
       <a class="nav-contact" href="#contact">Написать</a>
     </nav>
   </header>
@@ -86,7 +86,7 @@
     <section class="order-section" id="order" aria-labelledby="order-title">
       <div class="order-content">
         <h2 id="order-title" tabindex="-1">Заказать сайт</h2>
-        <p class="order-intro">Выберите тип сайта, опишите задачу и посмотрите предварительную стоимость.</p>
+        <p class="order-intro">Выберите формат сайта и опишите задачу — я оценю объём и пришлю расчёт.</p>
         <details class="order-process">
           <summary>Что будет после заявки?</summary>
           <ol>
@@ -94,7 +94,7 @@
             <li>Согласуем объём работ, итоговую цену и дату начала.</li>
           </ol>
         </details>
-        <button class="entry-action order-primary" type="button" id="order-start">Рассчитать стоимость</button>
+        <button class="entry-action order-primary" type="button" id="order-start">Собрать заявку</button>
         <p id="order-start-status" class="order-error" role="status"></p>
         <div id="order-builder" class="order-builder" hidden>
           <form id="order-form" novalidate>
@@ -115,7 +115,7 @@
               <label class="order-priority">
                 <input type="checkbox" name="priority">
                 <span><strong>Приоритетное выполнение</strong><small>5 дней вместо 1,5–2 недель</small></span>
-                <span>+12%</span>
+                <span>5 дней</span>
               </label>
             </section>
             <section data-order-step hidden aria-labelledby="order-brief-title">
@@ -149,7 +149,7 @@
               <label class="order-field">Telegram <input name="telegram" autocapitalize="none" spellcheck="false" maxlength="100" placeholder="@username"></label>
               <label class="order-field">WhatsApp <input type="tel" name="whatsapp" autocomplete="tel" maxlength="40" placeholder="+7"></label>
               <p class="order-note">Укажите хотя бы один контакт. Я использую его, чтобы ответить на заявку.</p>
-              <p class="order-note">Смета предварительная. Отвечу в течение двух рабочих дней, чтобы обсудить объём работ, стоимость и срок.</p>
+              <p class="order-note">Отвечу в течение двух рабочих дней с точной оценкой стоимости и сроков.</p>
               <p class="order-note"><a href="privacy.html" target="_blank" rel="noopener">Политика обработки данных</a></p>
               <details class="order-process order-terms">
                 <summary>Согласование и отмена</summary>
@@ -170,9 +170,9 @@
             </div>
           </form>
           <aside class="order-summary" aria-labelledby="order-summary-title">
-            <h3 id="order-summary-title">Ваша смета</h3>
+            <h3 id="order-summary-title">Состав заявки</h3>
             <dl id="order-line-items"></dl>
-            <div class="order-total"><span>Предварительно</span><output id="order-total" form="order-form">от 5 000 ₽</output></div>
+            <div class="order-total"><span>Стоимость</span><output id="order-total" form="order-form">По брифу</output></div>
             <p id="order-eta">1,5–2 недели с согласованной даты начала</p>
           </aside>
           <p id="order-mobile-total" class="order-mobile-total" aria-hidden="true"></p>
