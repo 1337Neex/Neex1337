@@ -134,18 +134,16 @@ li::marker { color: #a5a5af; }
   <main class="wrap" id="updates">
     <h1>Обновления</h1>
     <article class="release" aria-labelledby="release-title">
-      <p class="version">Версия 0.41.1</p>
-      <h2 id="release-title">Подборки по ссылке и Windows Lite</h2>
-      <a class="download" href="https://github.com/1337Neex/Neex1337/releases/download/neex-leads-v0.41.1/Neex-Leads-0.41.1-Mac-arm64.zip" download>Скачать для macOS <span aria-hidden="true">↓</span></a>
+      <p class="version">Версия 0.41.2</p>
+      <h2 id="release-title">Исправили поиск по городам в 2ГИС</h2>
+      <a class="download" href="https://github.com/1337Neex/Neex1337/releases/download/neex-leads-v0.41.2/Neex-Leads-0.41.2-Mac-arm64.zip" download>Скачать для macOS <span aria-hidden="true">↓</span></a>
       <p class="details">macOS · Apple Silicon · ZIP · 148 МБ</p>
-      <a class="download" href="https://github.com/1337Neex/Neex1337/releases/download/neex-leads-v0.41.1/Neex-Leads-0.41.1-Windows-x64-Lite.zip" download>Скачать для Windows x64 <span aria-hidden="true">↓</span></a>
+      <a class="download" href="https://github.com/1337Neex/Neex1337/releases/download/neex-leads-v0.41.2/Neex-Leads-0.41.2-Windows-x64-Lite.zip" download>Скачать для Windows x64 <span aria-hidden="true">↓</span></a>
       <p class="details">Windows x64 · Lite · ZIP · 175 МБ</p>
       <ul>
-        <li>Подборки организаций можно передавать по ссылке. Карточки добавляются в базу указанного получателя. Повторное открытие сохраняет статусы и не создаёт дубликатов.</li>
-        <li>Чтобы получать подборки на компьютере, выберите «Привязать ПК» в Mini App. Скопируйте одноразовый код на компьютере и откройте меню «Подборки» в приложении.</li>
-        <li>Статусы на компьютере и в Mini App ведутся отдельно.</li>
-        <li>В поиске появились автосалоны, тюнинг-ателье, VAG-сервисы, СТО, ритуальные агентства, мастерские памятников и магазины телефонов.</li>
-        <li>Для Windows доступна облегчённая сборка. Распакуйте весь архив перед запуском.</li>
+        <li>Обновили адреса поиска для 48 городов. В Заринске и других городах запрос теперь ведёт на нужную городскую страницу.</li>
+        <li>Если 2ГИС возвращает код 404, но показывает результаты по выбранному городу, поиск продолжается. Страница без подтверждённых результатов по-прежнему требует проверки.</li>
+        <li>При возобновлении задания парсер исправляет устаревшую ссылку, если обработка первой страницы ещё не началась.</li>
       </ul>
     </article>
   </main>
